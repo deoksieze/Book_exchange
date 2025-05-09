@@ -2,31 +2,34 @@ package com.example.FinalProject.entity;
 
 import com.example.FinalProject.entity.dto.BookDto;
 import com.example.FinalProject.entity.dto.UserDto;
-import com.example.FinalProject.entity.model.Book;
+import com.example.FinalProject.entity.model.BookItem;
 import com.example.FinalProject.entity.model.User;
 import org.springframework.stereotype.Component;
 
 @Component
 public class ModelConverter {
 
-    public BookDto BookModel2DtoConvert (Book book) {
+    public BookDto BookModel2DtoConvert (BookItem bookItem) {
         BookDto bookDto = new BookDto(
-                book.getTitle(), book.getAuthor(), book.getYearReleased(),
-                book.getDescription(), book.getCondition()
+                bookItem.getTitle(), bookItem.getAuthor(), bookItem.getYearReleased(),
+                bookItem.getDescription(), bookItem.getCondition(),
+                bookItem.getAddress(), bookItem.isAvailable()
         );
         return bookDto;
     }
 
-    public Book BookDto2ModelConvert (BookDto bookDto) {
-        Book book = new Book();
+    public BookItem BookDto2ModelConvert (BookDto bookDto) {
+        BookItem bookItem = new BookItem();
 
-        book.setTitle(bookDto.getTitle());
-        book.setAuthor(bookDto.getAuthor());
-        book.setYearReleased(bookDto.getYearReleased());
-        book.setDescription(bookDto.getDescription());
-        book.setCondition(bookDto.getCondition());
+        bookItem.setTitle(bookDto.getTitle());
+        bookItem.setAuthor(bookDto.getAuthor());
+        bookItem.setYearReleased(bookDto.getYearReleased());
+        bookItem.setDescription(bookDto.getDescription());
+        bookItem.setCondition(bookDto.getCondition());
+        bookItem.setAddress(bookDto.getAddress());
+        bookItem.setAvailable(bookItem.isAvailable());
 
-        return book;
+        return bookItem;
     }
 
     public UserDto UserModel2DtoConvert (User user) {

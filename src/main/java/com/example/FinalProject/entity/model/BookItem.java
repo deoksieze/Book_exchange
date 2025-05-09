@@ -8,11 +8,14 @@ import lombok.Setter;
 @Table(name = "books")
 @Getter
 @Setter
-public class Book {
+public class BookItem {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
+
+    @Column(nullable = false)
+    private long userId;
 
     @Column(nullable = false)
     private String title;
@@ -28,5 +31,11 @@ public class Book {
 
     @Column
     private Condition condition;
+
+    @Column(nullable = false)
+    private String address;
+
+    @Column
+    private boolean isAvailable;
 
 }

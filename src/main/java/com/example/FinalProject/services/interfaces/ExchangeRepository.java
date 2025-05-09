@@ -1,4 +1,12 @@
 package com.example.FinalProject.services.interfaces;
 
-public interface ExchangeRepository {
+import com.example.FinalProject.entity.model.Exchange;
+import com.example.FinalProject.entity.model.ExchangeStatus;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface ExchangeRepository extends JpaRepository<Exchange, Long> {
+    List<Exchange> findAllByRequesterId(Long requesterId);
+    long countByExchangeStatus(ExchangeStatus status);
 }

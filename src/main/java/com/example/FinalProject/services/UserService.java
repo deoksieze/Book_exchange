@@ -24,7 +24,7 @@ public class UserService {
 
     public void updateUserById(Long id, UserDto userDto) {
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Пользователь с ID " + id + " не найден"));
 
         if (userDto.getName() != null && !userDto.getName().isBlank()) {
             user.setName(userDto.getName());

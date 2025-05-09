@@ -1,6 +1,6 @@
 package com.example.FinalProject.entity.dto;
 
-import com.example.FinalProject.entity.model.Book;
+import com.example.FinalProject.entity.model.BookItem;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -12,5 +12,5 @@ import java.util.List;
 @NoArgsConstructor
 public class BookList {
     private int total;
-    private List<Book> items;
+    private List<BookItem> items;
 }

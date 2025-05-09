@@ -23,4 +23,8 @@ public class BookDto {
 
     private Condition condition;
 
+    @NotBlank
+    private String address;
+
+    private boolean isAvailable;
 }

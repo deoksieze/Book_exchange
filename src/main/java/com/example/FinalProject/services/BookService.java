@@ -4,7 +4,8 @@ import com.example.FinalProject.entity.ModelConverter;
 import com.example.FinalProject.entity.dto.BookDto;
 import com.example.FinalProject.entity.dto.BookFilter;
 import com.example.FinalProject.entity.dto.BookList;
-import com.example.FinalProject.entity.model.Book;
+import com.example.FinalProject.entity.model.BookItem;
+import com.example.FinalProject.exception.ForbiddenException;
 import com.example.FinalProject.exception.ResourceNotFoundException;
 import com.example.FinalProject.services.interfaces.BookRepository;
 import com.example.FinalProject.services.specifications.BookSpecifications;
@@ -18,18 +19,19 @@ public class BookService {
     private BookRepository bookRepository;
     private ModelConverter modelConverter;
 
-    public void CreateBook (BookDto bookDto) {
-        Book book = modelConverter.BookDto2ModelConvert(bookDto);
-        bookRepository.save(book);
+    public void CreateBook (BookDto bookDto, Long userId) {
+        BookItem bookItem = modelConverter.BookDto2ModelConvert(bookDto);
+        bookItem.setUserId(userId);
+        bookRepository.save(bookItem);
     }
 
-    public Book FindBookById (Long id) {
+    public BookItem FindBookById (Long id) {
         return bookRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Книга с id" + id + "не найдена"));
     }
 
     public BookList FindBooksWithFilters(BookFilter bookFilter) {
-        Specification<Book> spec = Specification.where(BookSpecifications.hasAuthor(bookFilter.getAuthor()))
+        Specification<BookItem> spec = Specification.where(BookSpecifications.hasAuthor(bookFilter.getAuthor()))
                 .and(BookSpecifications.hasName(bookFilter.getTitle()))
                 .and(BookSpecifications.hasCondition(bookFilter.getCondition()))
                 .and(BookSpecifications.hasMaxYear(bookFilter.getMaxYear()))
@@ -42,35 +44,62 @@ public class BookService {
         return bookList;
     }
 
-    public void updateBookById(Long id, BookDto bookDto) {
-        Book book = bookRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Book not found"));
+    public void updateBookById(Long id, BookDto bookDto, Long userId) {
+        BookItem bookItem = bookRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Книга с ID " + id + " не найдена"));
+
+        if (bookItem.getUserId() != userId) {
+            throw new ForbiddenException("Вы не владелец этой книги");
+        };
 
         if (bookDto.getTitle() != null && !bookDto.getTitle().isBlank()) {
-            book.setTitle(bookDto.getTitle());
+            bookItem.setTitle(bookDto.getTitle());
         }
 
         if (bookDto.getAuthor() != null && !bookDto.getAuthor().isBlank()) {
-            book.setAuthor(bookDto.getAuthor());
+            bookItem.setAuthor(bookDto.getAuthor());
         }
 
         if (bookDto.getYearReleased() != null) {
-            book.setYearReleased(bookDto.getYearReleased());
+            bookItem.setYearReleased(bookDto.getYearReleased());
         }
 
         if (bookDto.getDescription() != null && !bookDto.getDescription().isBlank()) {
-            book.setDescription(bookDto.getDescription());
+            bookItem.setDescription(bookDto.getDescription());
         }
 
         if (bookDto.getCondition() != null) {
-            book.setCondition(bookDto.getCondition());
+            bookItem.setCondition(bookDto.getCondition());
         }
 
-        bookRepository.save(book);
+        if (bookDto.getAddress() != null) {
+            bookItem.setAddress(bookDto.getAddress());
+        }
+
+        bookRepository.save(bookItem);
     }
 
-    public void deleteBookById(Long id) {
+    public void deleteBookById(Long id, Long userId) {
+        BookItem bookItem = bookRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Книга с ID " + id + " не найдена"));
+
+        if (bookItem.getUserId() != userId) {
+            throw new ForbiddenException("Вы не владелец этой книги");
+        };
         bookRepository.deleteById(id);
+    }
+
+    public void makeBookUnavailable(Long id, Long userId) {
+        BookItem bookItem = bookRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Книга с ID " + id + " не найдена"));
+
+        if (bookItem.getUserId() != userId) {
+            throw new ForbiddenException("Вы не владелец этой книги");
+        };
+
+        bookItem.setAvailable(false);
+        bookRepository.save(bookItem);
+
     }
 
 }
