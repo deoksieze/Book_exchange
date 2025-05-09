@@ -1,44 +1,31 @@
 package com.example.FinalProject.services;
 
+import com.example.FinalProject.entity.ModelConverter;
 import com.example.FinalProject.entity.dto.BookDto;
 import com.example.FinalProject.entity.dto.BookFilter;
 import com.example.FinalProject.entity.dto.BookList;
 import com.example.FinalProject.entity.model.Book;
+import com.example.FinalProject.exception.ResourceNotFoundException;
 import com.example.FinalProject.services.interfaces.BookRepository;
 import com.example.FinalProject.services.specifications.BookSpecifications;
 import lombok.AllArgsConstructor;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
 @Service
 @AllArgsConstructor
 public class BookService {
     private BookRepository bookRepository;
+    private ModelConverter modelConverter;
 
     public void CreateBook (BookDto bookDto) {
-        Book book = new Book();
-
-        book.setTitle(bookDto.getTitle());
-        book.setAuthor(bookDto.getAuthor());
-        book.setYearReleased(bookDto.getYearReleased());
-        book.setDescription(bookDto.getDescription());
-        book.setCondition(bookDto.getCondition());
-
+        Book book = modelConverter.BookDto2ModelConvert(bookDto);
         bookRepository.save(book);
     }
 
     public Book FindBookById (Long id) {
-        Optional<Book> optionalBook = bookRepository.findById(id);
-
-        if (optionalBook.isPresent()){
-            Book book = optionalBook.get();
-            return book;
-        }
-        else {
-            return new Book();
-        }
+        return bookRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Книга с id" + id + "не найдена"));
     }
 
     public BookList FindBooksWithFilters(BookFilter bookFilter) {

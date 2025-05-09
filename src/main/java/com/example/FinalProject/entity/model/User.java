@@ -11,12 +11,17 @@ import lombok.Setter;
 public class User {
 
     @Id // Помечает поле как первичный ключ
-    @GeneratedValue(strategy = GenerationType.IDENTITY) // Автоматическая генерация ID
     private Long id;
 
-    @Column(nullable = false) // Поле не может быть NULL
-    private String login;
+    @Column(nullable = false)
+    private String name;
 
-    @Column(nullable = false, unique = true) // Поле уникально
-    private String password;
+    @Column(nullable = false)
+    private String contacts;
+
+    @Column(nullable = false)
+    private Role role;
+
+    private int age;
+
 }
