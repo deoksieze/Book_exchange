@@ -1,15 +1,13 @@
 package model
 
-import "os"
-
 type UserInfo struct {
 	Password string `json:"password"`
 	Login    string `json:"login"`
 }
 
 const (
-	User  = "user"
-	Admin = "admin"
+	User  = "USER"
+	Admin = "ADMIN"
 )
 
-var JwtSecret = []byte(os.Getenv("JWT_SECRET"))
+var JwtSecret = "53f1b8199f16148f085103e30346f431c84c89b974008841c17137ac9795d4da"

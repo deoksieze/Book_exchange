@@ -22,7 +22,7 @@ type Server struct {
 }
 
 func main() {
-	const address = "localhost:8080"
+	const address = "localhost:5000"
 	const dsn = "postgres://myuser:mypassword@localhost:5432/mydatabase?sslmode=disable"
 
 	go gracefullShutdown()
@@ -73,7 +73,7 @@ func setUpDB(dsn string) (*sql.DB, error) {
 	DO $$ 
 	BEGIN
 		IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'user_role') THEN
-			CREATE TYPE user_role AS ENUM ('user', 'admin');
+			CREATE TYPE user_role AS ENUM ('USER', 'ADMIN');
 		END IF;
 	END$$;`
 

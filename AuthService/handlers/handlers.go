@@ -99,7 +99,7 @@ func Login(w http.ResponseWriter, r *http.Request, db *sql.DB) {
 	// Генерация JWT
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
 		"user_id": userID,
-		"role":    role,
+		"role":    strings.ToUpper(role),
 		"exp":     time.Now().Add(24 * time.Hour).Unix(),
 	})
 
@@ -109,6 +109,8 @@ func Login(w http.ResponseWriter, r *http.Request, db *sql.DB) {
 		http.Error(w, "Could not generate token", http.StatusInternalServerError)
 		return
 	}
+
+	fmt.Println(model.JwtSecret)
 
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(map[string]string{
