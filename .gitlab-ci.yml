@@ -1,4 +1,4 @@
-image: gradle:8.5-jdk21  # или gradle:8.5-jdk17, если JDK 23 не нужен
+image: gradle:8.5-jdk21  # или gradle:8.5-jdk17, если JDK 23 не нужен. Очень важное сообщение
 
 stages:
   - build
