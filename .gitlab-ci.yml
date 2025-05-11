@@ -1,0 +1,34 @@
+image: gradle:8.5-jdk21  # или gradle:8.5-jdk17, если JDK 23 не нужен
+
+stages:
+  - build
+  - test
+
+variables:
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+  SPRING_PROFILES_ACTIVE: test
+
+cache:
+  key: gradle-cache
+  paths:
+    - .gradle/wrapper/
+    - .gradle/caches/
+
+before_script:
+  - export JAVA_HOME=/opt/java/openjdk
+  - echo "Java version:"
+  - java -version
+
+build-job:
+  stage: build
+  script:
+    - ./gradlew clean build -x test
+  artifacts:
+    paths:
+      - build/libs/*.jar
+    expire_in: 1 hour
+
+test-job:
+  stage: test
+  script:
+    - ./gradlew test
