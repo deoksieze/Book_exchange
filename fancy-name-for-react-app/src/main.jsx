@@ -9,6 +9,7 @@ import Favorites from './pages/Favorites';
 import Main from './pages/Main';
 import RegisterPage from './pages/Register'; 
 import LoginPage from './pages/Login';
+import BookList from './pages/BookList';
 
 
 function AppRoutes() {
@@ -38,6 +39,7 @@ function AppRoutes() {
         <Route path="*" element={<Navigate to="/profile" />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/bookList" element = {<BookList />} />
       </Routes>
     </>
   );

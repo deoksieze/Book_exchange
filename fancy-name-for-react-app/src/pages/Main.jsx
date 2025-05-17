@@ -1,71 +1,118 @@
-import { useContext, useState } from 'react';
-import { AuthContext } from '../context/AuthContext';
-import CatCard from '../components/CatCard';
+import { useEffect, useState } from 'react';
+import axios from 'axios';
+import BookCard from '../components/BookCard';
 
-const catsData = [
-  { id: 1, name: 'Барсик', color: 'серый', rarity: 'обычный' },
-  { id: 2, name: 'Мурзик', color: 'черный', rarity: 'редкий' },
-  { id: 3, name: 'Васька', color: 'рыжий', rarity: 'обычный' },
-  { id: 4, name: 'Рыжик', color: 'рыжий', rarity: 'легендарный' },
-  { id: 5, name: 'Черныш', color: 'черный', rarity: 'эпический' },
-].map(cat => ({
-  ...cat,
-  url: `images/cat_${cat.id.toString().padStart(2, '0')}.jpg`,
-  tags: [cat.color, cat.rarity]
-}));
+const conditionOptions = ['', 'NEW', 'GOOD', 'USED', 'DAMAGED'];
 
-const rarityOptions = ['все', 'обычный', 'редкий', 'легендарный', 'эпический'];
-
-export default function Main() {
-  const { setAvatar } = useContext(AuthContext);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedRarity, setSelectedRarity] = useState('все');
-
-  const filteredCats = catsData.filter(cat => {
-    const matchesSearch = cat.name.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesRarity = selectedRarity === 'все' || cat.rarity === selectedRarity;
-    return matchesSearch && matchesRarity;
+export default function BooksPage() {
+  const [books, setBooks] = useState([]);
+  const [filter, setFilter] = useState({
+    author: null,
+    title: null,
+    condition: null,
+    minYear: null,
+    maxYear: null
   });
 
-  const handleCatClick = (url) => {
-    setAvatar(url);
+  const [loading, setLoading] = useState(false);
+
+  const fetchBooks = async () => {
+    setLoading(true);
+    try {
+      const response = await axios.post('http://localhost:8080/books/filtered', {
+        ...filter,
+        minYear: filter.minYear ? parseInt(filter.minYear) : null,
+        maxYear: filter.maxYear ? parseInt(filter.maxYear) : null
+      });
+      setBooks(response.data.items || []);
+    } catch (error) {
+      console.error('Ошибка при получении книг:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchBooks();
+  }, []);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFilter(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    fetchBooks();
   };
 
   return (
     <div style={styles.container}>
-      <h1 style={styles.title}>Поиск картинок</h1>
-      
-      <div style={styles.filters}>
+      <h1 style={styles.title}>Библиотека</h1>
+
+      <form style={styles.filters} onSubmit={handleSubmit}>
         <input
           type="text"
-          placeholder="Поиск по имени кота"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          style={styles.searchInput}
+          name="title"
+          placeholder="Название книги"
+          value={filter.title}
+          onChange={handleChange}
+          style={styles.input}
         />
-        
+        <input
+          type="text"
+          name="author"
+          placeholder="Автор"
+          value={filter.author}
+          onChange={handleChange}
+          style={styles.input}
+        />
         <select
-          value={selectedRarity}
-          onChange={(e) => setSelectedRarity(e.target.value)}
-          style={styles.raritySelect}
+          name="condition"
+          value={filter.condition}
+          onChange={handleChange}
+          style={styles.select}
         >
-          {rarityOptions.map(option => (
-            <option key={option} value={option}>
-              {option}
+          <option value="">Любое состояние</option>
+          {conditionOptions.filter(c => c).map(cond => (
+            <option key={cond} value={cond}>
+              {cond}
             </option>
           ))}
         </select>
-      </div>
+        <input
+          type="number"
+          name="minYear"
+          placeholder="Мин. год"
+          value={filter.minYear}
+          onChange={handleChange}
+          style={styles.input}
+        />
+        <input
+          type="number"
+          name="maxYear"
+          placeholder="Макс. год"
+          value={filter.maxYear}
+          onChange={handleChange}
+          style={styles.input}
+        />
+        <button type="submit" style={styles.button}>
+          Фильтровать
+        </button>
+      </form>
 
-      <div style={styles.catsGrid}>
-        {filteredCats.map(cat => (
-          <CatCard
-            key={cat.id}
-            cat={cat}
-            onClick={() => handleCatClick(cat.url)}
-          />
-        ))}
-      </div>
+      {loading ? (
+        <p style={{ textAlign: 'center', color: 'white' }}>Загрузка...</p>
+      ) : (
+        <div style={styles.grid}>
+          {books.map(book => (
+            <BookCard key={book.id} book={book} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -85,32 +132,39 @@ const styles = {
   },
   filters: {
     display: 'flex',
-    justifyContent: 'center',
-    gap: '20px',
-    marginBottom: '30px',
     flexWrap: 'wrap',
+    gap: '15px',
+    justifyContent: 'center',
+    marginBottom: '30px',
   },
-  searchInput: {
+  input: {
     padding: '10px 15px',
-    fontSize: '16px',
     borderRadius: '8px',
-    border: '1px solid #0C2A24',
-    backgroundColor: '#BD935C',
-    width: '300px',
-    outline: 'none',
-  },
-  raritySelect: {
-    padding: '10px 15px',
-    fontSize: '16px',
-    borderRadius: '8px',
+    fontSize: '14px',
     border: '1px solid #BD935C',
+    backgroundColor: '#fff',
+    minWidth: '180px',
+  },
+  select: {
+    padding: '10px 15px',
+    borderRadius: '8px',
+    fontSize: '14px',
+    border: '1px solid #BD935C',
+    backgroundColor: '#fff',
+    minWidth: '180px',
+  },
+  button: {
+    padding: '10px 20px',
     backgroundColor: '#BD935C',
+    color: 'white',
+    fontSize: '14px',
+    borderRadius: '8px',
+    border: 'none',
     cursor: 'pointer',
   },
-  catsGrid: {
+  grid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
     gap: '20px',
-    justifyContent: 'center',
-  }
+  },
 };
