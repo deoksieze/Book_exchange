@@ -13,7 +13,7 @@ export default function RegisterPage() {
     setError("");
 
     try {
-      await axios.post("http://localhost:8081/auth/register", {
+      await axios.post("http://localhost:5000/auth/register", {
         login,
         password,
       });
@@ -21,7 +21,7 @@ export default function RegisterPage() {
       // Успешная регистрация — перенаправим на логин
       navigate("/login");
     } catch (err) {
-      setError("Ошибка при регистрации. Возможно, пользователь уже существует.");
+      setError("Ошибка при регистрации. Возможно, пользователь уже существует." + err);
     }
   };
 

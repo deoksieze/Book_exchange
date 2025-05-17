@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Tabs, Tab } from "@headlessui/react";
+import { Tab } from "@headlessui/react";
 import { useAuth } from "../hooks/useAuth";
 import ProfileInfo from "../components/profile/ProfileInfo";
 import MyExchanges from "../components/profile/MyExchanges";
@@ -26,10 +26,10 @@ export default function ProfilePage() {
     <div className="max-w-4xl mx-auto mt-10">
       <h2 className="text-3xl font-bold mb-6">Профиль пользователя</h2>
 
-      <Tabs selectedIndex={selectedIndex} onChange={setSelectedIndex}>
-        <Tabs.List className="flex space-x-4 border-b mb-6">
+      <Tab.Group selectedIndex={selectedIndex} onChange={setSelectedIndex}>
+        <Tab.List className="flex space-x-4 border-b mb-6">
           {tabs.map((tab, idx) => (
-            <Tabs.Tab
+            <Tab
               key={idx}
               className={({ selected }) =>
                 selected
@@ -38,14 +38,14 @@ export default function ProfilePage() {
               }
             >
               {tab.name}
-            </Tabs.Tab>
+            </Tab>
           ))}
-        </Tabs.List>
+        </Tab.List>
 
         {tabs.map((tab, idx) => (
-          <Tabs.Panel key={idx}>{tab.component}</Tabs.Panel>
+          <Tab.Panel key={idx}>{tab.component}</Tab.Panel>
         ))}
-      </Tabs>
+      </Tab.Group>
     </div>
   );
 }

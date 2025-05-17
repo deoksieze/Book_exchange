@@ -11,6 +11,8 @@ export default function LoginPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    console.log("Попытка входа с логином:", login);
+
 
     try {
       const res = await axios.post("http://localhost:5000/auth/login", {
@@ -18,9 +20,12 @@ export default function LoginPage() {
         password,
       });
 
+      console.log("Успешный вход. JWT:", res.data);
+
       localStorage.setItem("token", res.data);
       navigate("/catalog");
     } catch (err) {
+      console.error("Ошибка при входе:", err);
       setError("Неверный логин или пароль");
     }
   };
