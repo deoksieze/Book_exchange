@@ -5,11 +5,11 @@ import { AuthProvider, AuthContext } from './context/AuthContext';
 import Header from './components/Header';
 import LandingPage from './pages/Landing';
 import ProfilePage from './pages/Profile';
-import Favorites from './pages/Favorites';
 import Main from './pages/Main';
 import RegisterPage from './pages/Register'; 
 import LoginPage from './pages/Login';
-import BookList from './pages/BookList';
+import UserBooksPage from './pages/UserBooksPage';
+import MyTrades from './pages/MyTrades';
 
 
 function AppRoutes() {
@@ -34,12 +34,12 @@ function AppRoutes() {
       <Routes>
         <Route path="/" element={<Navigate to="/profile" />} />
         <Route path="/main" element={<Main />} />
-        <Route path="/profile" element={<ProfilePage />} />\       
-        <Route path="/favorites" element={<Favorites />} />
+        <Route path="/profile" element={<ProfilePage />} />       
         <Route path="*" element={<Navigate to="/profile" />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/login" element={<LoginPage />} />
-        <Route path="/bookList" element = {<BookList />} />
+        <Route path="/userBookPage" element={<UserBooksPage />} />
+        <Route path="/myTrades" element={<MyTrades />} />
       </Routes>
     </>
   );

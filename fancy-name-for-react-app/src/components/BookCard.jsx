@@ -1,18 +1,36 @@
 import { useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
+import axios from 'axios';
+
 
 const BookCard = ({ book }) => {
   const { favorites, setFavorites } = useContext(AuthContext);
   const isFavorite = favorites.some(fav => fav.id === book.id);
+  const { token } = useContext(AuthContext);
 
-  const handleFavoriteClick = (e) => {
-    e.stopPropagation();
+  const handleExchangeClick = async (e) => {
+  e.stopPropagation();
+
+  try {
+    console.log(book.id)
+    console.log(token)
+    const response = await axios.post(`http://localhost:8080/exchanges/${book.id}`, {}, {
+                    headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        });
+    console.log('Обмен успешно создан:', response.data);
     if (isFavorite) {
       setFavorites(prev => prev.filter(fav => fav.id !== book.id));
     } else {
       setFavorites(prev => [...prev, book]);
     }
-  };
+    // Можно добавить уведомление или обновление интерфейса
+  } catch (error) {
+    console.error('Ошибка при создании обмена:', error);
+    // Можно вывести пользователю уведомление об ошибке
+  }
+};
 
   const conditionColors = {
     NEW: '#4CAF50',
@@ -38,10 +56,10 @@ const BookCard = ({ book }) => {
           </span>
         </div>
         <button
-          onClick={handleFavoriteClick}
+          onClick={handleExchangeClick}
           style={styles.favoriteButton}
         >
-          {isFavorite ? '★ В избранном' : '☆ В избранное'}
+          {isFavorite ? '★ Обмен предложен' : '☆ Предложить обмен'}
         </button>
       </div>
     </div>

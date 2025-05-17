@@ -13,7 +13,8 @@ export default function Header() {
       <nav style={styles.nav}>
         <div style={styles.links}>
           <Link to="/main" style={styles.link}>Главная</Link>
-          <Link to="/favorites" style={styles.link}>Избранное</Link>
+          <Link to = "/userBookPage" style={styles.link}>Мои книги</Link>
+          <Link to = "/myTrades" style={styles.link}>Мои обмены (настоящие)</Link>      
         </div>
         <div style={styles.profile} onClick={() => navigate('/profile')}>
           <img src={avatar} alt="Аватар" style={styles.avatar} />
