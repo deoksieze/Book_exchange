@@ -16,6 +16,9 @@ public class UserService {
     private final ModelConverter modelConverter;
 
     public void createUser(UserDto userDto, Long userId, Role role) {
+        if (userRepository.existsById(userId)) {
+            throw new IllegalArgumentException("User with id " + userId + " already exists!");
+        }
         User user = modelConverter.UserDto2ModelConvert(userDto);
         user.setId(userId);
         user.setRole(role);
@@ -44,5 +47,20 @@ public class UserService {
     public User getUserById(Long id) {
         return userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Пользователь с ID " + id + " не найден"));
+    }
+
+    public User getMe(Long userId, Role role) {
+        User user = userRepository.findById(userId)
+                .orElseGet(() -> {
+                    User u = new User();
+                    u.setId(userId);
+                    u.setRole(role);
+                    u.setName("newUser");
+                    u.setAge(0);
+                    u.setContacts("01");
+                    return userRepository.save(u);
+                });
+        System.out.println(user);
+        return user;
     }
 }

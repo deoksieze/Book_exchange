@@ -29,4 +29,6 @@ public class BookDto {
     private String address;
 
     private boolean isAvailable;
+
+    private long userId;
 }

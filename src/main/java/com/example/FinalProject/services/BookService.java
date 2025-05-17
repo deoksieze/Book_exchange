@@ -35,7 +35,8 @@ public class BookService {
                 .and(BookSpecifications.hasName(bookFilter.getTitle()))
                 .and(BookSpecifications.hasCondition(bookFilter.getCondition()))
                 .and(BookSpecifications.hasMaxYear(bookFilter.getMaxYear()))
-                .and(BookSpecifications.hasMinYear(bookFilter.getMinYear()));
+                .and(BookSpecifications.hasMinYear(bookFilter.getMinYear()))
+                .and(BookSpecifications.hasUserId(bookFilter.getUserId()));
 
         BookList bookList = new BookList();
         bookList.setItems(bookRepository.findAll(spec));

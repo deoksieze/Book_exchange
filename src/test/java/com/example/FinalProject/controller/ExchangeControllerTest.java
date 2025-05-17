@@ -60,7 +60,7 @@ class ExchangeControllerTest {
     }
 
     @Test
-    void getMyExchanges_shouldReturnList() throws Exception {
+    void getMyExchanges_Recieved_shouldReturnList() throws Exception {
         Claims claims = mock(Claims.class);
         when(jwtUtil.parsToken(anyString())).thenReturn(claims);
         when(jwtUtil.extractUserId(claims)).thenReturn(7L);
@@ -70,7 +70,7 @@ class ExchangeControllerTest {
         ex.setBookId(10L);
         ex.setRequesterId(7L);
 
-        when(exchangeService.getExchangesByUser(7L)).thenReturn(List.of(ex));
+        when(exchangeService.getExchangesByRequester(7L)).thenReturn(List.of(ex));
 
         mockMvc.perform(get("/exchanges/exchanges")
                         .header("Authorization", "Bearer token"))

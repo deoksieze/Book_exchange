@@ -35,8 +35,11 @@ public class BookController {
         return bookService.FindBookById(id);
     }
 
-    @GetMapping
-    public BookList getBooksFiltered(@RequestBody BookFilter bookFilter) {
+    @PostMapping("/filtered")
+    public BookList getBooksFiltered(@RequestBody(required = false) BookFilter bookFilter) {
+        if (bookFilter == null) {
+            bookFilter = new BookFilter(); // или значения по умолчанию
+        }
         return bookService.FindBooksWithFilters(bookFilter);
     }
 

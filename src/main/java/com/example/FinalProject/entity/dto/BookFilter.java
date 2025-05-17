@@ -14,4 +14,5 @@ public class BookFilter {
     private Condition condition;
     private Integer maxYear;
     private Integer minYear;
+    private Long userId;
 }

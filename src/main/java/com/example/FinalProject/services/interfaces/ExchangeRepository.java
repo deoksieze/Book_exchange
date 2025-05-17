@@ -8,5 +8,6 @@ import java.util.List;
 
 public interface ExchangeRepository extends JpaRepository<Exchange, Long> {
     List<Exchange> findAllByRequesterId(Long requesterId);
+    List<Exchange> findAllByCreatorId(Long creatorId);
     long countByExchangeStatus(ExchangeStatus status);
 }
