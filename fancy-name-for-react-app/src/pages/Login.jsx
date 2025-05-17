@@ -6,28 +6,50 @@ import axios from "axios";
 
 
 export default function LoginPage() {
-  const { setUsername } = useContext(AuthContext);
-  const [login, setLogin] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [token, setToken] = useState("");
-  const navigate = useNavigate();
+    const { setUsername } = useContext(AuthContext);
+    //   const { setLogin } = useContext(AuthContext);
+    // const { setPassword } = useContext(AuthContext);
+    const [error, setError] = useState("");
+    const { setToken } = useContext(AuthContext);
+
+    const { setContacts } = useContext(AuthContext);
+    const { setAge } = useContext(AuthContext);
+    const { setRole } = useContext(AuthContext);
+    const { setId } = useContext(AuthContext);
+
+    const [login, setLogin]  = useState("");
+    const [password, setPassword]  = useState("");
+
+    const navigate = useNavigate();
 
   const handleRegister = async (e) => {
     e.preventDefault();
     setError("");
-    setUsername(login);
 
     try {
+    // 1. Логинимся на auth-сервисе
       const res = await axios.post("http://localhost:5000/auth/login", {
         login,
         password,
       });
+      const receivedToken = res.data.token
+      setToken(receivedToken)
 
-      // Успешная вход — перенаправим на логин
-      setToken(res.data)
-      console.log("Успешный вход")
-      console.log(res.data)
+      const userResponse  = await axios.get("http://localhost:8080/users/me", {
+        headers: {
+          Authorization: `Bearer ${receivedToken}`,
+        },
+      })
+
+    const { name, contacts, age, role, id } = userResponse.data;
+    setUsername(name);
+    setContacts(contacts);
+    setAge(age);
+    setRole(role);
+    setId(id);
+
+    console.log("Успешный вход")
+    console.log(name, contacts, age, role, id)
       navigate("/main");
     } catch (err) {
       setError("Ошибка при регистрации. Возможно, пользователь уже существует." + err);

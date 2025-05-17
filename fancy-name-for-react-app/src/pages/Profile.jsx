@@ -2,6 +2,8 @@
 import { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+import axios from 'axios';
+
 
 export default function ProfilePage() {
   const {
@@ -9,11 +11,23 @@ export default function ProfilePage() {
     setUsername,
     avatar,
     setAvatar,
+    contacts,
+    setContacts,
+    age,
+    setAge,
+    role,
+    id, 
+    token,
+    setToken
   } = useContext(AuthContext);
 
   const [newUsername, setNewUsername] = useState(username);
   const [newAvatar, setNewAvatar] = useState(avatar);
-  const [token, setToken] = useState("");
+  // const token = localStorage.getItem('token');
+
+  const [newContacts, setNewContacts]  = useState(contacts);
+  const [newAge, setNewAge] = useState(age);
+
   const navigate = useNavigate();
 
   const handleAvatarChange = (e) => {
@@ -27,17 +41,40 @@ export default function ProfilePage() {
     }
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
+    try {
     setUsername(newUsername);
+    setContacts(newContacts);
+    setAge(newAge);
     setAvatar(newAvatar);
+    console.log("ID пользователя:", id);
+
+
+    const resp = await axios.put(`http://localhost:8080/users/${id}`, {
+        name: newUsername,
+        contacts: newContacts,
+        age: newAge,
+      }, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        }
+      });
+
+      alert("Данные успешно обновлены!");
+      console.log(resp.data)
+
+    } catch (error) {
+      console.error("Ошибка при сохранении:", error);
+      alert("Ошибка при сохранении данных.");
+
+    }
   };
 
   const handleLogout = () => {
     console.log(token)
     setToken('');
     console.log(token)
-    setUsername('');
-    setAvatar('/default-avatar.png');
+    localStorage.clear();
     navigate('/');
   };
 
@@ -52,6 +89,20 @@ export default function ProfilePage() {
         type="text"
         value={newUsername}
         onChange={(e) => setNewUsername(e.target.value)}
+        style={styles.input}
+      />
+            <input
+        type="text"
+        placeholder="Контакты"
+        value={newContacts}
+        onChange={(e) => setNewContacts(e.target.value)}
+        style={styles.input}
+      />
+      <input
+        type="number"
+        placeholder="Возраст"
+        value={newAge}
+        onChange={(e) => setNewAge(e.target.value)}
         style={styles.input}
       />
       <div style={styles.buttons}>
@@ -109,7 +160,7 @@ container: {
   },
   saveButton: {
     padding: '10px 20px',
-    backgroundColor: '#4CAF50',
+    backgroundColor: '#0C2A24',
     color: 'white',
     border: 'none',
     borderRadius: '8px',
@@ -118,7 +169,7 @@ container: {
   },
   logoutButton: {
     padding: '10px 20px',
-    backgroundColor: '#f44336',
+    backgroundColor: '#300012',
     color: 'white',
     border: 'none',
     borderRadius: '8px',
