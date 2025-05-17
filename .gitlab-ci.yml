@@ -27,8 +27,16 @@ build-job:
     paths:
       - build/libs/*.jar
     expire_in: 1 hour
+  only:
+    - dev
+    - main
+    - merge_requests
 
 test-job:
   stage: test
   script:
     - ./gradlew test
+  only:
+    - dev
+    - main
+    - merge_requests
