@@ -21,6 +21,8 @@ before_script:
 
 build-job:
   stage: build
+  tags:
+  - students-buildkit-medium
   script:
     - ./gradlew clean build -x test
   artifacts:
