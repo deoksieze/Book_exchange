@@ -13,7 +13,7 @@ public class ModelConverter {
         BookDto bookDto = new BookDto(
                 bookItem.getTitle(), bookItem.getAuthor(), bookItem.getYearReleased(),
                 bookItem.getDescription(), bookItem.getCondition(),
-                bookItem.getAddress(), bookItem.isAvailable()
+                bookItem.getAddress(), bookItem.isAvailable(), bookItem.getUserId()
         );
         return bookDto;
     }

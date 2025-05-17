@@ -96,8 +96,8 @@ class ExchangeServiceTest {
     }
 
     @Test
-    void getExchangesByUser_shouldDelegateToRepo() {
-        exchangeService.getExchangesByUser(123L);
+    void getExchangesByRequester_shouldDelegateToRepo() {
+        exchangeService.getExchangesByRequester(123L);
         verify(exchangeRepository).findAllByRequesterId(123L);
     }
 }

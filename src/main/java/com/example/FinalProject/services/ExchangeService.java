@@ -28,11 +28,17 @@ public class ExchangeService {
         User user = userRepository.findById(userId)
                 .orElseThrow(()-> new ResourceNotFoundException("Пользователь с id" + userId + "не найден"));
 
+        User userCreator = userRepository.findById(book.getUserId())
+                .orElseThrow(()-> new ResourceNotFoundException("Пользователь с id" + userId + "не найден"));
 
         Exchange exchange = new Exchange();
         exchange.setBookId(bookId);
+        exchange.setCreatorId(book.getUserId());
         exchange.setRequesterId(userId);
         exchange.setExchangeStatus(ExchangeStatus.PENDING);
+        exchange.setBookTitle(book.getTitle());
+        exchange.setRequesterName(user.getName());
+        exchange.setCreatorName(userCreator.getName());
         exchangeRepository.save(exchange);
     }
 
@@ -66,7 +72,11 @@ public class ExchangeService {
         exchangeRepository.save(exchange);
     }
 
-    public List<Exchange> getExchangesByUser(long userId) {
+    public List<Exchange> getExchangesByRequester(long userId) {
         return exchangeRepository.findAllByRequesterId(userId);
+    }
+
+    public List<Exchange> getExchangesByCreator(long userId) {
+        return exchangeRepository.findAllByCreatorId(userId);
     }
 }

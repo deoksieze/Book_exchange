@@ -42,13 +42,22 @@ public class ExchangeController {
         exchangeService.rejectExchange(userId, exchangeId);
     }
 
-    @GetMapping("/exchanges")
-    public List<Exchange> getMyExchanges(
+    @GetMapping("/sent")
+    public List<Exchange> getMyExchangesSended(
             @RequestHeader("Authorization") String authHeader) {
 
         Claims claims = jwtUtil.parsToken(authHeader);
         Long userId = jwtUtil.extractUserId(claims);
-        return exchangeService.getExchangesByUser(userId);
+        return exchangeService.getExchangesByRequester(userId);
+    }
+
+    @GetMapping("/received")
+    public List<Exchange> getMyExchangesRecieved(
+            @RequestHeader("Authorization") String authHeader) {
+
+        Claims claims = jwtUtil.parsToken(authHeader);
+        Long userId = jwtUtil.extractUserId(claims);
+        return exchangeService.getExchangesByCreator(userId);
     }
 
 }

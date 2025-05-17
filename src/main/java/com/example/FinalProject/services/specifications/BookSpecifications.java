@@ -13,7 +13,7 @@ public class BookSpecifications {
 
     public static Specification<BookItem> hasName(String name) {
         return (root, query, criteriaBuilder) ->
-                name == null ? null : criteriaBuilder.equal(root.get("name"), name);
+                name == null ? null : criteriaBuilder.equal(root.get("title"), name);
     }
 
     public static Specification<BookItem> hasCondition(Condition condition) {
@@ -29,5 +29,9 @@ public class BookSpecifications {
     public static Specification<BookItem> hasMinYear(Integer minYear) {
         return (root, query, criteriaBuilder) ->
                 minYear == null ? null : criteriaBuilder.greaterThanOrEqualTo(root.get("yearReleased"), minYear);
+    }
+    public static Specification<BookItem> hasUserId(Long userId) {
+        return (root, query, criteriaBuilder) ->
+                userId == null ? null : criteriaBuilder.equal(root.get("userId"), userId);
     }
 }

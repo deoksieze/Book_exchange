@@ -21,8 +21,20 @@ public class Exchange {
     private long bookId;
 
     @Column(nullable = false)
+    private long creatorId;
+
+    @Column(nullable = false)
     private long requesterId;
 
     @Column(nullable = false)
     private ExchangeStatus exchangeStatus;
+
+    @Column
+    private String creatorName;
+
+    @Column
+    private String bookTitle;
+
+    @Column
+    private String requesterName;
 }

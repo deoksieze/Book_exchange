@@ -60,8 +60,7 @@ public class UserController {
     public ResponseEntity<User> getMe(@RequestHeader("Authorization") String authHeader) {
         Claims claims = jwtUtil.parsToken(authHeader);
         Long userId = jwtUtil.extractUserId(claims);
-        String role = claims.get("role", String.class);
-
-            return ResponseEntity.ok(userService.getUserById(userId));
+        Role role = jwtUtil.extractRole(claims);
+        return ResponseEntity.ok(userService.getMe(userId, role));
     }
 }
