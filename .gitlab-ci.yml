@@ -3,12 +3,13 @@ stages:
 
 test_backend:
   stage: test
-  image: gradle:7.6-jdk17  # или другой образ, подходящий под твой проект
+  image: gradle:7.6-jdk17  # Образ уже содержит gradle в PATH
   script:
-    - ./gradlew test
+    - gradle test
   tags:
     - students-buildkit-medium
   only:
     - dev
     - main
     - merge_requests
+
