@@ -3,13 +3,14 @@ package main
 import (
 	"context"
 	"database/sql"
-	"finalproject/AuthService/handlers"
 	"fmt"
 	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
 	"time"
+
+	"github.com/yourname/AuthService/handlers"
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 )
@@ -22,8 +23,16 @@ type Server struct {
 }
 
 func main() {
-	const address = "localhost:5000"
-	const dsn = "postgres://myuser:mypassword@localhost:5432/mydatabase?sslmode=disable"
+	const address = ":5000"
+	// const dsn = "postgres://myuser:mypassword@localhost:5432/mydatabase?sslmode=disable"
+	dsn := fmt.Sprintf(
+		"host=%s port=%s user=%s password=%s dbname=%s sslmode=disable",
+		os.Getenv("DB_HOST"),
+		os.Getenv("DB_PORT"),
+		os.Getenv("DB_USER"),
+		os.Getenv("DB_PASSWORD"),
+		os.Getenv("DB_NAME"),
+	)
 
 	go gracefullShutdown()
 

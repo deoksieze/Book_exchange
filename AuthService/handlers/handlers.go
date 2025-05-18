@@ -4,12 +4,13 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
-	"finalproject/AuthService/model"
 	"fmt"
 	"io"
 	"net/http"
 	"strings"
 	"time"
+
+	"github.com/yourname/AuthService/model"
 
 	"github.com/golang-jwt/jwt"
 	"golang.org/x/crypto/bcrypt"

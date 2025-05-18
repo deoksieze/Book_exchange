@@ -1,30 +1,101 @@
-#version: '3.8'
+# #version: '3.8'
+
+# services:
+#   postgres:
+#     image: postgres:14  # Используем официальный образ PostgreSQL версии 14
+#     container_name: postgres_container
+#     restart: always
+#     environment:
+#       POSTGRES_USER: myuser       # Имя пользователя для базы данных
+#       POSTGRES_PASSWORD: mypassword  # Пароль пользователя
+#       POSTGRES_DB: mydatabase     # Название базы данных
+#     ports:
+#       - "5432:5432"  # Проброс порта для доступа к PostgreSQL локально
+#     volumes:
+#       - postgres_data:/var/lib/postgresql/data  # Храним данные PostgreSQL в volume
+
+#   pgadmin:
+#     image: dpage/pgadmin4  # Используем официальный образ PgAdmin
+#     container_name: pgadmin_container
+#     restart: always
+#     environment:
+#       PGADMIN_DEFAULT_EMAIL: admin@example.com  # Email для входа в PgAdmin
+#       PGADMIN_DEFAULT_PASSWORD: adminpassword   # Пароль для входа в PgAdmin
+#     ports:
+#       - "5050:80"  # Проброс порта для доступа к PgAdmin локально
+#     depends_on:
+#       - postgres  # PgAdmin будет запускаться только после того, как запустится PostgreSQL
+
+# volumes:
+#   postgres_data:  # Объявляем volume для хранения данных PostgreSQL
+
+version: '3.8'
 
 services:
   postgres:
-    image: postgres:14  # Используем официальный образ PostgreSQL версии 14
+    image: postgres:14
     container_name: postgres_container
     restart: always
     environment:
-      POSTGRES_USER: myuser       # Имя пользователя для базы данных
-      POSTGRES_PASSWORD: mypassword  # Пароль пользователя
-      POSTGRES_DB: mydatabase     # Название базы данных
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: mydatabase
     ports:
-      - "5432:5432"  # Проброс порта для доступа к PostgreSQL локально
+      - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data  # Храним данные PostgreSQL в volume
+      - postgres_data:/var/lib/postgresql/data
 
   pgadmin:
-    image: dpage/pgadmin4  # Используем официальный образ PgAdmin
+    image: dpage/pgadmin4
     container_name: pgadmin_container
     restart: always
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@example.com  # Email для входа в PgAdmin
-      PGADMIN_DEFAULT_PASSWORD: adminpassword   # Пароль для входа в PgAdmin
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: adminpassword
     ports:
-      - "5050:80"  # Проброс порта для доступа к PgAdmin локально
+      - "5050:80"
     depends_on:
-      - postgres  # PgAdmin будет запускаться только после того, как запустится PostgreSQL
+      - postgres
+
+  auth:
+    build:
+      context: ./AuthService
+    container_name: auth_service
+    restart: always 
+    ports:
+      - "5000:5000"
+    depends_on:
+      - postgres
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: myuser
+      DB_PASSWORD: mypassword
+      DB_NAME: mydatabase
+
+  backend:
+    build:
+      context: ./BackendJava
+    container_name: backend_service
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/mydatabase
+      SPRING_DATASOURCE_USERNAME: myuser
+      SPRING_DATASOURCE_PASSWORD: mypassword
+
+  frontend:
+    build:
+      context: ./fancy-name-for-react-app
+    container_name: frontend_spa
+    restart: always
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
 
 volumes:
-  postgres_data:  # Объявляем volume для хранения данных PostgreSQL
+  postgres_data:
