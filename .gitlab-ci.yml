@@ -1,46 +1,14 @@
-image: gradle:8.5-jdk21  # или gradle:8.5-jdk17, если JDK 23 не нужен. Очень важное сообщение
-
 stages:
-  - build
   - test
 
-variables:
-  GRADLE_OPTS: "-Dorg.gradle.daemon=false"
-  SPRING_PROFILES_ACTIVE: test
-
-cache:
-  key: gradle-cache
-  paths:
-    - .gradle/wrapper/
-    - .gradle/caches/
-
-before_script:
-  - export JAVA_HOME=/opt/java/openjdk
-  - echo "Java version:"
-  - java -version
-
-build-job:
-  stage: build
-  tags:
-  - students-buildkit-medium
-  script:
-    - ./gradlew clean build -x test
-  artifacts:
-    paths:
-      - build/libs/*.jar
-    expire_in: 1 hour
-  only:
-    - dev
-    - main
-    - merge_requests
-
-test-job:
+test_backend:
   stage: test
-  tags:
-  - students-buildkit-medium
-
+  image: gradle:7.6-jdk17  # или другой образ, подходящий под твой проект
   script:
-    - ./gradlew test
+    - cd backend
+    - gradle test
+  tags:
+    - students-buildkit-medium
   only:
     - dev
     - main
