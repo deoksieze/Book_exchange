@@ -5,8 +5,7 @@ test_backend:
   stage: test
   image: gradle:7.6-jdk17  # или другой образ, подходящий под твой проект
   script:
-    - cd backend
-    - gradle test
+    - ./gradlew test
   tags:
     - students-buildkit-medium
   only:
