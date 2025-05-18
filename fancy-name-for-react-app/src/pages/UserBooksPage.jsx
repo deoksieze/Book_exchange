@@ -49,6 +49,7 @@ export default function UserBooksPage() {
     const payload = {
       ...form,
       yearReleased: parseInt(form.yearReleased, 10),
+      address: "adress"
     };
 
     try {

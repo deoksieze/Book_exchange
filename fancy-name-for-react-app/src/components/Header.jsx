@@ -15,6 +15,7 @@ export default function Header() {
           <Link to="/main" style={styles.link}>Главная</Link>
           <Link to = "/userBookPage" style={styles.link}>Мои книги</Link>
           <Link to = "/myTrades" style={styles.link}>Мои обмены (настоящие)</Link>      
+          <Link to = "/admin" style={styles.link}>Админу</Link>      
         </div>
         <div style={styles.profile} onClick={() => navigate('/profile')}>
           <img src={avatar} alt="Аватар" style={styles.avatar} />

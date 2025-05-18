@@ -10,6 +10,7 @@ import RegisterPage from './pages/Register';
 import LoginPage from './pages/Login';
 import UserBooksPage from './pages/UserBooksPage';
 import MyTrades from './pages/MyTrades';
+import AdminPage from './pages/Admin';
 
 
 function AppRoutes() {
@@ -40,6 +41,7 @@ function AppRoutes() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/userBookPage" element={<UserBooksPage />} />
         <Route path="/myTrades" element={<MyTrades />} />
+        <Route path="/admin" element={<AdminPage />} />
       </Routes>
     </>
   );

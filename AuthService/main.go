@@ -23,8 +23,10 @@ type Server struct {
 }
 
 func main() {
-	const address = ":5000"
 	// const dsn = "postgres://myuser:mypassword@localhost:5432/mydatabase?sslmode=disable"
+	// const address = "localhost:5000"
+
+	const address = ":5000"
 	dsn := fmt.Sprintf(
 		"host=%s port=%s user=%s password=%s dbname=%s sslmode=disable",
 		os.Getenv("DB_HOST"),

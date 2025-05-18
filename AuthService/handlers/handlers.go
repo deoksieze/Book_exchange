@@ -39,11 +39,16 @@ func Register(w http.ResponseWriter, r *http.Request, db *sql.DB) {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 
+	role := model.User
+	if user.Login == "admin" {
+		role = model.Admin
+	}
+
 	var userID int64
 	err = db.QueryRowContext(ctx, `
     INSERT INTO users_auth (login, password, role)
     VALUES ($1, $2, $3)
-    RETURNING id;`, user.Login, hashedPassword, model.User).Scan(&userID)
+    RETURNING id;`, user.Login, hashedPassword, role).Scan(&userID)
 	if err != nil {
 		http.Error(w, fmt.Sprintf("ошибка при создании пользователя: %v", err), http.StatusInternalServerError)
 		return
